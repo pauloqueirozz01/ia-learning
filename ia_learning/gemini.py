@@ -2,13 +2,14 @@
 
 from google import genai
 
-
-def perguntar(conteudo: str, chave: str) -> str:
-    """Envia uma pergunta ao Gemini e devolve o texto da resposta."""
-    with genai.Client(api_key=chave) as client:
-        resposta = client.models.generate_content(
-            model="gemini-3.5-flash-lite",
-            contents=conteudo,
-        )
-
-    return resposta.text or "O modelo não retornou texto."
+def criar_chat(client:genai.Client):
+    # apenas criamos o chat aqui dentro da função
+    return client.chats.create(
+        model="gemini-3.5-flash-lite"
+    )
+    
+def enviar_mensagem(chat, pergunta:str) -> str:
+    # temos outra função responsável por manter o chat aberto, 
+    # enviando a mensagem e fazendo o chat utilizar para cada pergunta
+    resposta = chat.send_message(pergunta)
+    return resposta.text or "O modelo  não retornou texto." 

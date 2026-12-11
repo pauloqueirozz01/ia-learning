@@ -52,3 +52,5 @@ Digite uma pergunta quando o programa solicitar. A chamada usa a API pela intern
 Em projetos Python de IA, é comum deixar o ponto de entrada na raiz, o código reutilizável em um pacote (aqui, `ia_learning/`), experimentos e exercícios separados, testes em `tests/`, documentação em `docs/` e dados em `data/` quando surgirem. Modelos e arquivos grandes exigem uma decisão própria de armazenamento; não devem ser adicionados ao Git sem necessidade. Esta estrutura é um ponto de partida, não uma regra obrigatória.
 
 O tutorial em [docs/tutorial-gemini-local.md](docs/tutorial-gemini-local.md) explica cada linha importante, a diferença entre os Secrets do Colab e o `.env` local, e os próximos passos com Git e GitHub.
+
+Para evoluir o exemplo para uma conversa com histórico, siga o exercício em [docs/tutorial-chat.md](docs/tutorial-chat.md). Ele indica exatamente o que editar em `app.py` e em `ia_learning/gemini.py`.
